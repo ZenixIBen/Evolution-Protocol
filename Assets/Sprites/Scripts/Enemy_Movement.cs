@@ -8,6 +8,7 @@ public class Enemy_Movement : MonoBehaviour
     public float speed;
     public float attackRange = 2;
     public float attackCooldown = 2;
+    public float attackWindup = 1;
     public float playerDetectRange = 5;
     public Transform detectionPoint;
     public LayerMask playerLayer;
@@ -15,6 +16,8 @@ public class Enemy_Movement : MonoBehaviour
     private int currentHealth;
 
     private float attackCooldownTimer;
+    private float attackWindupTimer;
+    private bool attackPending;
     private int facingDirection = -2; // 2 for right, -2 for left
     private EnemyState enemyState;
 
@@ -34,11 +37,30 @@ public class Enemy_Movement : MonoBehaviour
 
     void Update()
     {
-        CheckForPlayer();
-
         if (attackCooldownTimer > 0)
         {
             attackCooldownTimer -= Time.deltaTime;
+        }
+
+        CheckForPlayer();
+
+        if (attackPending)
+        {
+            attackWindupTimer -= Time.deltaTime;
+            if (attackWindupTimer <= 0)
+            {
+                attackPending = false;
+                if (enemyState == EnemyState.Attacking &&
+                    Player != null &&
+                    Vector2.Distance(transform.position, Player.position) <= attackRange)
+                {
+                    Enemy_Combat combat = GetComponent<Enemy_Combat>();
+                    if (combat != null)
+                    {
+                        combat.Attack();
+                    }
+                }
+            }
         }
 
         if (enemyState == EnemyState.Chasing)
@@ -99,18 +121,17 @@ public class Enemy_Movement : MonoBehaviour
                     rb.linearVelocity = Vector2.zero;
                 }
 
-                if (attackCooldownTimer <= 0)
+                if (attackCooldownTimer <= 0 && !attackPending)
                 {
+                    attackPending = true;
+                    attackWindupTimer = attackWindup;
                     attackCooldownTimer = attackCooldown;
-                    Enemy_Combat combat = GetComponent<Enemy_Combat>();
-                    if (combat != null)
-                    {
-                        combat.Attack();
-                    }
+                    anim.Play("attack", 0, 0f);
                 }
             }
             else
             {
+                attackPending = false;
                 if (enemyState != EnemyState.Chasing)
                 {
                     ChangeState(EnemyState.Chasing);
@@ -120,6 +141,8 @@ public class Enemy_Movement : MonoBehaviour
 
         else
         {
+            attackPending = false;
+            Player = null;
             if (rb != null)
             {
                 rb.linearVelocity = Vector2.zero;
@@ -163,7 +186,10 @@ public class Enemy_Movement : MonoBehaviour
         else if (enemyState == EnemyState.Chasing)
             anim.SetBool("isChasing", true);
         else if (enemyState == EnemyState.Attacking)
+        {
             anim.SetBool("isAttacking", true);
+            anim.Play("attack", 0, 0f);
+        }
     }
 
     private void OnDrawGizmosSelected()

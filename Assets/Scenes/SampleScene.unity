@@ -41748,6 +41748,7 @@ MonoBehaviour:
   speed: 1
   attackRange: 1
   attackCooldown: 2
+  attackWindup: 1
   playerDetectRange: 5
   detectionPoint: {fileID: 1018042537}
   playerLayer:
