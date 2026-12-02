@@ -3,13 +3,12 @@ using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerController2D : MonoBehaviour
 {
 
     public int facingDirection = 1; // 1 for right, -1 for left
     public string attackTrigger = "Attack";
-    public float attackRange = 0.75f;
-    public float attackOffset = 0.5f;
+    public Transform attackPoint;
 
     public Rigidbody2D rb;
     public Animator anim;
@@ -40,17 +39,28 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector2 attackPosition = (Vector2)transform.position
-            + Vector2.right * facingDirection * attackOffset;
-        Collider2D[] hits = Physics2D.OverlapCircleAll(attackPosition, attackRange);
+        if (attackPoint == null)
+        {
+            attackPoint = transform.Find("AttackPoint");
+            if (attackPoint == null)
+            {
+                Debug.LogError("Player AttackPoint is not assigned and no child named AttackPoint was found.", this);
+                return;
+            }
+        }
+
+        Collider2D[] hits = Physics2D.OverlapPointAll(attackPoint.position);
         foreach (Collider2D hit in hits)
         {
             Enemy_Movement enemy = hit.GetComponentInParent<Enemy_Movement>();
-            if (enemy != null)
+            if (enemy == null ||
+                (enemy.transform.position.x - transform.position.x) * facingDirection <= 0)
             {
-                enemy.TakeDamage(StatsManager.Instance.damage);
-                break;
+                continue;
             }
+
+            enemy.TakeDamage(StatsManager.Instance.damage);
+            break;
         }
     }
 

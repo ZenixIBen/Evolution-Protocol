@@ -36,7 +36,7 @@ public class Enemy_Combat : MonoBehaviour
                 playerHealth.ChangeHealth(-damage);
             }
 
-            PlayerMovement playerMovement = hits[0].GetComponentInParent<PlayerMovement>();
+            PlayerController2D playerMovement = hits[0].GetComponentInParent<PlayerController2D>();
             if (playerMovement != null)
             {
                 playerMovement.Knockback(transform, knockbackForce, stunTime);
