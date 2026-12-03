@@ -9,6 +9,8 @@ public class PlayerController2D : MonoBehaviour
     public int facingDirection = 1; // 1 for right, -1 for left
     public string attackTrigger = "Attack";
     public Transform attackPoint;
+    public float attackRange = 0.5f;
+    public LayerMask enemyLayers;
 
     public Rigidbody2D rb;
     public Animator anim;
@@ -49,9 +51,14 @@ public class PlayerController2D : MonoBehaviour
             }
         }
 
-        Collider2D[] hits = Physics2D.OverlapPointAll(attackPoint.position);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayers);
         foreach (Collider2D hit in hits)
         {
+            if (hit.isTrigger)
+            {
+                continue;
+            }
+
             Enemy_Movement enemy = hit.GetComponentInParent<Enemy_Movement>();
             if (enemy == null ||
                 (enemy.transform.position.x - transform.position.x) * facingDirection <= 0)
@@ -62,6 +69,17 @@ public class PlayerController2D : MonoBehaviour
             enemy.TakeDamage(StatsManager.Instance.damage);
             break;
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (attackPoint == null)
+        {
+            return;
+        }
+
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(attackPoint.position, attackRange);
     }
 
     private void FixedUpdate()

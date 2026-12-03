@@ -399,6 +399,10 @@ MonoBehaviour:
   facingDirection: 1
   attackTrigger: Attack
   attackPoint: {fileID: 1944268397}
+  attackRange: 0.5
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 64
   rb: {fileID: 123863139}
   anim: {fileID: 123863145}
 --- !u!114 &123863144
@@ -41543,7 +41547,7 @@ GameObject:
   - component: {fileID: 1980854321}
   - component: {fileID: 1980854323}
   - component: {fileID: 1980854322}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_Slime
   m_TagString: Enemy
   m_Icon: {fileID: 0}

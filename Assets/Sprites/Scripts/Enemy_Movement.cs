@@ -193,10 +193,18 @@ public class Enemy_Movement : MonoBehaviour
     }
 
     private void OnDrawGizmosSelected()
+{
+    if (detectionPoint != null)
     {
+        // Player detection range
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(detectionPoint.position, playerDetectRange);
     }
+
+    // Slime attack distance
+    Gizmos.color = Color.yellow;
+    Gizmos.DrawWireSphere(transform.position, attackRange);
+}
 }
 
 public enum EnemyState
