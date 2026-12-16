@@ -9,7 +9,17 @@ public class PlayerHealth : MonoBehaviour
     
     public Slider healthSlider;
     public TMP_Text healthText;
+    private bool _isDead;
 
+    private void CheckDeath()
+    {
+        if (_isDead || StatsManager.Instance.currentHealth > 0) return;
+        _isDead = true;
+        if (GameStateController.Instance != null)
+            GameStateController.Instance.TriggerGameOver();
+        else
+            gameObject.SetActive(false);
+    }
 
     void Start()
     {
@@ -23,10 +33,11 @@ public class PlayerHealth : MonoBehaviour
             0,
             StatsManager.Instance.maxHealth);
         UpdateHealthUI();
+        CheckDeath();
     }
     public void ChangeHealth(int amount)
     {
-        if (StatsManager.Instance == null)
+        if (StatsManager.Instance == null || _isDead || GameStateController.GameplayBlocked)
         {
             return;
         }
@@ -36,11 +47,7 @@ public class PlayerHealth : MonoBehaviour
             0,
             StatsManager.Instance.maxHealth);
         UpdateHealthUI();
-
-        if (StatsManager.Instance.currentHealth == 0)
-        {
-            gameObject.SetActive(false);
-        }
+        CheckDeath();
     }
 
     private void UpdateHealthUI()

@@ -18,6 +18,7 @@ public class Player_bow : MonoBehaviour
 
     public void OnMove(InputValue value)
     {
+        if (GameStateController.GameplayBlocked) return;
         Vector2 movement = value.Get<Vector2>();
         if (movement != Vector2.zero)
         {
@@ -35,6 +36,7 @@ public class Player_bow : MonoBehaviour
 
     public void Shoot()
     {
+        if (GameStateController.GameplayBlocked) return;
         Arrow arrow = Instantiate(ArrowPrefab, LaunchPoint.position, Quaternion.identity).GetComponent<Arrow>();
         arrow.direction = aimDirection;
         arrow.damage = damage;

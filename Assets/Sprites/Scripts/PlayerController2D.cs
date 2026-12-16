@@ -17,16 +17,34 @@ public class PlayerController2D : MonoBehaviour
 
     private Vector2 movement;
     private bool isKnockedBack;
+    private GameStateController _gameState;
+
+    private void OnEnable()
+    {
+        _gameState = GameStateController.Instance;
+        if (_gameState != null) _gameState.StateChanged += ClearMovement;
+    }
+
+    private void OnDisable()
+    {
+        if (_gameState != null) _gameState.StateChanged -= ClearMovement;
+        ClearMovement();
+    }
+
+    private void ClearMovement()
+    {
+        movement = Vector2.zero;
+    }
 
     // Called by the new Input System
     public void OnMove(InputValue value)
     {
-        movement = value.Get<Vector2>();
+        movement = GameStateController.GameplayBlocked ? Vector2.zero : value.Get<Vector2>();
     }
 
     public void OnAttack(InputValue value)
     {
-        if (!value.isPressed)
+        if (GameStateController.GameplayBlocked || !value.isPressed)
         {
             return;
         }
@@ -84,6 +102,7 @@ public class PlayerController2D : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GameStateController.GameplayBlocked) return;
         if (rb != null && isKnockedBack == false)
         {
             if (anim != null)
@@ -116,6 +135,7 @@ public class PlayerController2D : MonoBehaviour
 
     public void Knockback(Transform enemy, float force, float stunTime)
     {
+        if (GameStateController.GameplayBlocked) return;
         isKnockedBack = true;
         Vector2 direction = transform.position - enemy.position;
         if (rb != null)

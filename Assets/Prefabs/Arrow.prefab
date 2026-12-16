@@ -184,3 +184,4 @@ MonoBehaviour:
   direction: {x: 1, y: 0}
   lifespawn: 2
   speed: 7
+  damage: 2

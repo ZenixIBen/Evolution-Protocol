@@ -700,7 +700,13 @@ PlayerSettings:
   XboxOneXTitleMemory: 8
   XboxOneOverrideIdentityName: 
   XboxOneOverrideIdentityPublisher: 
-  cloudServicesEnabled: {}
+  cloudServicesEnabled:
+    Build: 0
+    Game Performance: 0
+    Legacy Analytics: 0
+    Purchasing: 0
+    UDP: 0
+    Unity Ads: 0
   luminIcon:
     m_Name: 
     m_ModelFolderPath: 
@@ -723,11 +729,11 @@ PlayerSettings:
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: 0978e1e8-6723-4350-828d-b110e653f226
+  cloudProjectId: dd8addc0-ad41-4416-8a7e-cdf8eb81dc2a
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Evolution Protocol 2026-09-21_10-57-49
-  organizationId: bjlinders06
+  projectName: Evolution Protocol
+  organizationId: merlijndoornik2006
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
